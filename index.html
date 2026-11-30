@@ -2251,6 +2251,9 @@ src="https://www.facebook.com/tr?id=1491169856258901&ev=PageView&noscript=1"
           });
           scanAllClear.hidden = anyFound;
           scanResults.hidden = false;
+          var problemsFound = 0;
+          types.forEach(function (t) { if (t[1]) problemsFound++; });
+          if (window.fbq) fbq("trackCustom", "FreeScanRun", { problems_found: problemsFound, result: anyFound ? "issues" : "clean" });
         }
 
         /* ---------- Loading a file ---------- */
