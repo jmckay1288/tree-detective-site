@@ -44,6 +44,12 @@ src="https://www.facebook.com/tr?id=1491169856258901&ev=PageView&noscript=1"
   .cta:hover{background:var(--rust-deep)}
   .cta2{display:block;text-align:center;margin:10px auto 0;max-width:420px;background:transparent;color:var(--rust-deep);text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.98rem;border:1.5px solid var(--rust);border-radius:8px;padding:12px 22px}
   .cta2:hover{background:#f7ecd9}
+  .signup-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .signup-input{flex:1 1 240px;font-family:Arial,Helvetica,sans-serif;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:44px}
+  .signup-btn{background:var(--rust);color:#fff;border:none;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:1rem;border-radius:8px;padding:12px 22px;cursor:pointer;min-height:44px}
+  .signup-btn:hover{background:var(--rust-deep)}
+  .signup-error{color:var(--rust-deep);margin:12px 0 0}
+  .signup-thanks{margin:14px 0 0;font-weight:700}
   .fine{font-size:.92rem;color:#5a4c3a;line-height:1.55}
   footer{text-align:center;font-size:.92rem;color:#5a4c3a;line-height:1.6;margin-top:26px}
   footer a{color:var(--rust-deep)}
@@ -83,6 +89,17 @@ src="https://www.facebook.com/tr?id=1491169856258901&ev=PageView&noscript=1"
     <p class="fine" style="text-align:center;margin-top:10px">No account. No cost. No upload.</p>
   </div>
 
+  <div class="card newsletter-signup" id="newsletter-signup">
+    <h2>Want the full fix list?</h2>
+    <p>Join the free Genealogy Detective Service newsletter: members get the full rundown on fixing problems like these, plus member-only coupons. One email a week, every Saturday.</p>
+    <form class="signup-form" id="signup-form" novalidate>
+      <input class="signup-input" id="signup-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address">
+      <button class="signup-btn" type="submit">Sign me up</button>
+    </form>
+    <p class="signup-error" id="signup-error" role="alert" hidden>Please enter a valid email address.</p>
+    <p class="signup-thanks" id="signup-thanks" hidden>You're on the list — watch for a confirmation in your inbox.</p>
+  </div>
+
   <div class="card">
     <h2>What the free scan checks</h2>
     <ul class="checks">
@@ -114,5 +131,28 @@ src="https://www.facebook.com/tr?id=1491169856258901&ev=PageView&noscript=1"
         data-name="Genealogy Detective Service"
         data-color="#2e6b34"
         data-greeting="Hi! Questions about family history research — services, prices, or how ordering works? Ask me anything."></script>
+<script>
+(function () {
+  var form = document.getElementById("signup-form");
+  if (!form) return;
+  var input = document.getElementById("signup-email");
+  var errorMsg = document.getElementById("signup-error");
+  var thanks = document.getElementById("signup-thanks");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = (input.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (errorMsg) errorMsg.hidden = false;
+      input.focus();
+      return;
+    }
+    if (errorMsg) errorMsg.hidden = true;
+    if (window.fbq) fbq("track", "Lead", { content_name: "Newsletter signup — free-scan page" });
+    window.location.href = "mailto:admin@tree-detective.com?subject=" + encodeURIComponent("Newsletter signup") + "&body=" + encodeURIComponent("Please sign this email up for the newsletter: " + email);
+    form.hidden = true;
+    if (thanks) thanks.hidden = false;
+  });
+})();
+</script>
 </body>
 </html>

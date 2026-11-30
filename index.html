@@ -649,6 +649,22 @@
       .viewer-scan-pitch { margin: 0 0 18px; font-size: 16px; color: var(--ink-soft); max-width: 44em; }
       .viewer-scan-pitch strong { color: var(--ink); }
       .viewer-scan .buy-btn { width: auto; padding-left: 30px; padding-right: 30px; }
+      .viewer-signup { margin-top: 22px; border-top: 2px solid var(--line); padding-top: 20px; }
+      .viewer-signup-title { font-family: "Newsreader", Georgia, serif; font-weight: 900; font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+      .viewer-signup-text { margin: 0 0 14px; font-size: 16px; color: var(--ink-soft); max-width: 44em; }
+      .viewer-signup-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .viewer-signup-input {
+        font-family: "Public Sans", sans-serif; font-size: 15px; color: var(--ink); background: var(--card);
+        border: 1.5px solid var(--line); border-radius: 7px; padding: 10px 14px; min-height: 44px; flex: 1 1 240px;
+      }
+      .viewer-signup-btn {
+        font-family: "Public Sans", sans-serif; font-weight: 700; font-size: 15px;
+        background: var(--rust); color: #fff; border: none;
+        border-radius: 7px; padding: 10px 20px; cursor: pointer; min-height: 44px;
+      }
+      .viewer-signup-btn:hover { background: var(--rust-deep); }
+      .viewer-signup-error { margin: 12px 0 0; font-size: 15px; color: var(--rust-deep); }
+      .viewer-signup-thanks { margin: 14px 0 0; font-size: 16px; color: var(--ink); }
       .viewer-error {
         border: 1.5px solid var(--rust); border-radius: 8px; background: var(--card);
         padding: 14px 18px; font-size: 15.5px; margin: 18px 0 0;
@@ -1470,6 +1486,39 @@ src="https://www.facebook.com/tr?id=1491169856258901&ev=PageView&noscript=1"
               <p class="viewer-scan-allclear" id="viewer-scan-allclear" hidden>Good news — this quick scan found none of the common problem types. A full Error Check still digs deeper.</p>
               <p class="viewer-scan-pitch">This free scan shows only the types of problems in your tree. The full Family Tree Error Check lists every person and every problem, in a written report you can keep.</p>
               <a class="buy-btn" href="https://buy.stripe.com/7sY8wH7et1i92e09PO24000">Order now</a>
+              <div class="viewer-signup" id="viewer-signup">
+                <h3 class="viewer-signup-title">Want the full fix list?</h3>
+                <p class="viewer-signup-text">Join the free Genealogy Detective Service newsletter: members get the full rundown on fixing problems like these, plus member-only coupons. One email a week, every Saturday.</p>
+                <form class="viewer-signup-form" id="viewer-signup-form" novalidate>
+                  <input class="viewer-signup-input" id="viewer-signup-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address">
+                  <button class="viewer-signup-btn" type="submit">Sign me up</button>
+                </form>
+                <p class="viewer-signup-error" id="viewer-signup-error" role="alert" hidden>Please enter a valid email address.</p>
+                <p class="viewer-signup-thanks" id="viewer-signup-thanks" hidden>You're on the list — watch for a confirmation in your inbox.</p>
+              </div>
+              <script>
+              (function () {
+                var form = document.getElementById("viewer-signup-form");
+                if (!form) return;
+                var input = document.getElementById("viewer-signup-email");
+                var errorMsg = document.getElementById("viewer-signup-error");
+                var thanks = document.getElementById("viewer-signup-thanks");
+                form.addEventListener("submit", function (e) {
+                  e.preventDefault();
+                  var email = (input.value || "").trim();
+                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    if (errorMsg) errorMsg.hidden = false;
+                    input.focus();
+                    return;
+                  }
+                  if (errorMsg) errorMsg.hidden = true;
+                  if (window.fbq) fbq("track", "Lead", { content_name: "Newsletter signup — post-scan" });
+                  window.location.href = "mailto:admin@tree-detective.com?subject=" + encodeURIComponent("Newsletter signup") + "&body=" + encodeURIComponent("Please sign this email up for the newsletter: " + email);
+                  form.hidden = true;
+                  if (thanks) thanks.hidden = false;
+                });
+              })();
+              </script>
             </div>
           </div>
 
