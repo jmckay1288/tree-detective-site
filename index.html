@@ -127,6 +127,7 @@
         font-size: 17px;
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
       img { display: block; max-width: 100%; }
       a { color: var(--rust-deep); }
@@ -146,7 +147,7 @@
         top: 0;
         z-index: 50;
       }
-      section[id], div[id="start-your-family-tree"] { scroll-margin-top: 84px; }
+      section[id], div[id="start-your-family-tree"] { scroll-margin-top: 96px; }
       .site-header .wrap {
         display: flex; align-items: center; justify-content: space-between;
         gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap;
@@ -176,7 +177,15 @@
       .intro p strong { color: var(--ink); }
       .hero-cta { margin-top: 30px; }
       .hero-cta .buy-btn { width: auto; padding-left: 36px; padding-right: 36px; }
-      #start-your-family-tree { scroll-margin-top: 84px; }        /* ---------- Start Your Family Tree (first service) ---------- */       .start-tree { padding: 28px 0 4px; }       .start-tree-box {         background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--olive);         border-radius: 12px; padding: 28px clamp(20px, 4vw, 36px) 30px;       }       .start-tree-box .kicker { color: var(--rust-deep); }       .start-tree-box h2 {         font-family: "Newsreader", Georgia, serif; font-weight: 900;         font-size: clamp(28px, 3.8vw, 38px); line-height: 1.12; margin: 0 0 10px;       }       .start-tree-box .lede { font-size: 17.5px; color: var(--ink-soft); max-width: 44em; margin: 0 0 24px; }       .start-tree-box .lede strong { color: var(--ink); }       .start-tree-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; }       .start-tree-step { border-top: 2px solid var(--line); padding-top: 14px; }       .start-tree-step h3 { font-size: 17px; margin: 0 0 6px; }       .start-tree-step h3 span { color: var(--rust-deep); }       .start-tree-step p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }       .start-tree-step p strong { color: var(--ink); }       .start-tree-buy {         margin-top: 26px; border-top: 2px solid var(--line); padding-top: 22px;         display: flex; align-items: center; gap: 22px; flex-wrap: wrap;       }       .start-tree-price { font-family: "Newsreader", Georgia, serif; font-weight: 900; font-size: 26px; line-height: 1.15; }       .start-tree-price small { display: block; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 13.5px; color: var(--ink-faint); margin-top: 4px; }       .start-tree-buy .buy-action { flex: 1 1 240px; }       @media (max-width: 860px) {         .start-tree-steps { grid-template-columns: 1fr; }       }
+      #start-your-family-tree { scroll-margin-top: 96px; }        /* ---------- Start Your Family Tree (first service) ---------- */       .start-tree { padding: 28px 0 4px; }       .start-tree-box {         background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--olive);         border-radius: 12px; padding: 28px clamp(20px, 4vw, 36px) 30px;       }       .start-tree-box .kicker { color: var(--rust-deep); }       .start-tree-box h2 {         font-family: "Newsreader", Georgia, serif; font-weight: 900;         font-size: clamp(28px, 3.8vw, 38px); line-height: 1.12; margin: 0 0 10px;       }       .start-tree-box .lede { font-size: 17.5px; color: var(--ink-soft); max-width: 44em; margin: 0 0 24px; }       .start-tree-box .lede strong { color: var(--ink); }       .start-tree-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; }       .start-tree-step { border-top: 2px solid var(--line); padding-top: 14px; }       .start-tree-step h3 { font-size: 17px; margin: 0 0 6px; }       .start-tree-step h3 span { color: var(--rust-deep); }       .start-tree-step p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }       .start-tree-step p strong { color: var(--ink); }       .start-tree-buy {         margin-top: 26px; border-top: 2px solid var(--line); padding-top: 22px;         display: flex; align-items: center; gap: 22px; flex-wrap: wrap;       }       .start-tree-price { font-family: "Newsreader", Georgia, serif; font-weight: 900; font-size: 26px; line-height: 1.15; }       .start-tree-price small { display: block; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 13.5px; color: var(--ink-faint); margin-top: 4px; }       .start-tree-buy .buy-action { flex: 1 1 240px; }       @media (max-width: 860px) {         .start-tree-steps { grid-template-columns: 1fr; }       }
+
+      /* Anchor offset: keep section headings clear of the sticky header at widths where it wraps taller */
+      @media (max-width: 899px) {
+        section[id], div[id="start-your-family-tree"], #start-your-family-tree { scroll-margin-top: 198px; }
+      }
+      @media (max-width: 460px) {
+        section[id], div[id="start-your-family-tree"], #start-your-family-tree { scroll-margin-top: 246px; }
+      }
 
       /* ---------- Artwork: old family photographs ---------- */
       .photo-frame {
@@ -234,7 +243,7 @@
       }
       .loyalty-badge {
         font-family: "Public Sans", sans-serif;
-        flex: none; font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
+        flex: 0 1 auto; font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
         background: var(--gold); color: #fffaf0; border-radius: 5px; padding: 8px 14px;
         transform: rotate(-1deg);
       }
@@ -354,6 +363,7 @@
       .service-price { font-family: "Newsreader", Georgia, serif; font-weight: 900; font-size: 26px; line-height: 1.15; }
       .service-price small { display: block; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 13.5px; color: var(--panel-soft); margin-top: 4px; }
       .service-buy .buy-action { flex: 1 1 240px; }
+      .service-buy .service-price { flex: 0 1 auto; min-width: 0; }
       .service-buy .buy-note { color: var(--panel-soft); }
       .service-buy .buy-status { background: transparent; border-color: var(--gold); color: var(--panel-text); }
 
@@ -406,7 +416,7 @@
       }
       .promise p { margin: 0; flex: 1 1 320px; font-size: 16px; color: var(--ink-soft); }
       .promise p strong { color: var(--ink); }
-      .promise .stamps { flex: none; }
+      .promise .stamps { flex: 0 1 auto; min-width: 0; }
       .promise .stamp { background: var(--paper); }
 
       /* ---------- Free guides ---------- */
@@ -787,7 +797,7 @@
 
       /* ---------- Back to top ---------- */
       .back-to-top {
-        position: fixed; right: 20px; bottom: 20px; z-index: 60;
+        position: fixed; left: 20px; right: auto; bottom: 20px; z-index: 60;
         width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
         background: var(--rust); color: #f6efdc; font-size: 22px; line-height: 1;
         display: flex; align-items: center; justify-content: center;
@@ -1669,7 +1679,7 @@ src="https://www.facebook.com/tr?id=1491169856258901&ev=PageView&noscript=1"
           <a href="#privacy-policy">Privacy Policy</a>
           <a href="#terms-of-service">Terms of Service</a>
           <a href="https://www.facebook.com/profile.php?id=61596320053746" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.instagram.com/genealogydetectiveservice" target="_blank" rel="noopener">Find us on Instagram</a>a>
+          <a href="https://www.instagram.com/genealogydetectiveservice" target="_blank" rel="noopener">Find us on Instagram</a>
           <a href="https://www.cyndislist.com" target="_blank" rel="noopener">Find us on Cyndi's List</a>
         </nav>
       </div>
