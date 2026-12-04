@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Certificates — Genealogy Detective Service</title>
+<meta name="description" content="Give the gift of family history. Genealogy Detective Service gift certificates in $25, $50, and $100 — codes are emailed and never expire.">
+<style>
+  :root{
+    --ink:#2b2620; --paper:#faf6ee; --card:#ffffff; --accent:#7a5c1e; --accent2:#a8822f;
+    --line:#e3d9c4; --muted:#6f6455;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.55;}
+  .wrap{max-width:880px; margin:0 auto; padding:32px 20px 56px;}
+  header{text-align:center; padding:24px 0 8px;}
+  .brand{font-size:15px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
+  h1{font-size:40px; line-height:1.15; margin:14px 0 10px; font-weight:normal;}
+  .sub{font-size:18px; color:var(--muted); max-width:620px; margin:0 auto;}
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:36px 0 10px;}
+  @media (max-width:720px){ .cards{grid-template-columns:1fr;} h1{font-size:32px;} }
+  .card{background:var(--card); border:1px solid var(--line); border-top:5px solid var(--accent2); border-radius:8px; padding:26px 22px; text-align:center; box-shadow:0 2px 10px rgba(60,45,10,.06);}
+  .amount{font-size:44px; color:var(--accent); margin-bottom:6px;}
+  .card p{font-size:15px; color:var(--muted); min-height:44px;}
+  .buy{display:inline-block; margin-top:16px; background:var(--accent); color:#fff; text-decoration:none; font-size:17px; padding:13px 30px; border-radius:6px; letter-spacing:.4px;}
+  .buy:hover{background:var(--accent2);}
+  .terms{text-align:center; font-size:16px; margin:22px 0 4px;}
+  .terms strong{color:var(--accent);}
+  section{margin-top:38px;}
+  h2{font-size:24px; font-weight:normal; color:var(--accent); margin-bottom:10px; text-align:center;}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:14px;}
+  @media (max-width:720px){ .steps{grid-template-columns:1fr;} }
+  .step{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px;}
+  .step .n{font-size:22px; color:var(--accent2);}
+  .step p{font-size:15px; color:var(--muted); margin-top:6px;}
+  .note{font-size:14px; color:var(--muted); text-align:center; margin-top:34px;}
+  footer{text-align:center; font-size:13px; color:var(--muted); margin-top:44px; border-top:1px solid var(--line); padding-top:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Genealogy Detective Service</div>
+    <h1>Give the Gift of Family History</h1>
+    <p class="sub">A gift certificate toward professional family-history research — for the relative who has everything except their ancestors.</p>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <div class="amount">$25</div>
+      <p>A thoughtful start — perfect as a stocking stuffer or a first step into the family tree.</p>
+      <a class="buy" href="https://buy.stripe.com/aFa9AL8ix6Ct9Gsgec2400o">Buy $25 Certificate</a>
+    </div>
+    <div class="card">
+      <div class="amount">$50</div>
+      <p>Our most popular gift — enough to open up a whole branch of the family story.</p>
+      <a class="buy" href="https://buy.stripe.com/7sY4grgP33qhdWI5zy2400p">Buy $50 Certificate</a>
+    </div>
+    <div class="card">
+      <div class="amount">$100</div>
+      <p>The grand gesture — a deep head start on a full family-history project.</p>
+      <a class="buy" href="https://buy.stripe.com/9B67sD56l9OF8Coe642400q">Buy $100 Certificate</a>
+    </div>
+  </div>
+
+  <p class="terms">Certificate codes are <strong>emailed</strong> to you after purchase — and they <strong>never expire</strong>.</p>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p>Choose an amount above and check out securely. It takes about a minute.</p></div>
+      <div class="step"><div class="n">2</div><p>Your certificate code arrives by email. Forward it, print it, or tuck it into a card.</p></div>
+      <div class="step"><div class="n">3</div><p>The recipient enters the code when they order any research service, and its value comes off their order.</p></div>
+    </div>
+  </section>
+
+  <p class="note">One code per order. If a certificate is used on an order smaller than its value, we issue a fresh code for the difference — nothing is ever lost.</p>
+
+  <footer>Genealogy Detective Service · tree-detective.com</footer>
+</div>
+</body>
+</html>
